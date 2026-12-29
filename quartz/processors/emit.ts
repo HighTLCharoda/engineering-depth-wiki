@@ -7,6 +7,50 @@ import { trace } from "../util/trace"
 import { BuildCtx } from "../util/ctx"
 import { StaticResources } from "../util/resources"
 import { styleText } from "util"
+import { prepareContentIndex } from "../plugins/builtins/contentIndex"
+import { attributeError, originOf } from "../util/pluginErrors"
+import { recordDiagnostic } from "../util/diagnostics"
+import { reportUnresolvedLinks } from "../util/linkReport"
+
+async function runEmitter(
+  emitter: QuartzEmitterPluginInstance,
+  ctx: BuildCtx,
+  content: ProcessedContent[],
+  resources: StaticResources,
+  log: QuartzLogger,
+): Promise<number> {
+  let count = 0
+  try {
+    const emitted = await emitter.emit(ctx, content, resources)
+    if (Symbol.asyncIterator in emitted) {
+      // Async generator case
+      for await (const file of emitted) {
+        count++
+        if (ctx.argv.verbose) {
+          console.log(`[emit:${emitter.name}] ${file}`)
+        } else {
+          log.updateText(`${emitter.name} -> ${styleText("gray", file)}`)
+        }
+      }
+    } else {
+      // Array case
+      count += emitted.length
+      for (const file of emitted) {
+        if (ctx.argv.verbose) {
+          console.log(`[emit:${emitter.name}] ${file}`)
+        } else {
+          log.updateText(`${emitter.name} -> ${styleText("gray", file)}`)
+        }
+      }
+    }
+  } catch (err) {
+    trace(
+      `Failed to emit from plugin \`${emitter.name}\``,
+      attributeError(err, { origin: originOf(emitter), stage: "emit" }) as Error,
+    )
+  }
+  return count
+}
 
 async function runEmitter(
   emitter: QuartzEmitterPluginInstance,
@@ -75,6 +119,8 @@ export async function emitContent(ctx: BuildCtx, content: ProcessedContent[]) {
   // (e.g. sitemap, RSS, contentIndex.json used by the explorer sidebar).
   const contentWithVirtual =
     ctx.virtualPages.length > 0 ? [...content, ...ctx.virtualPages] : content
+  // Build the content index once; emitters read it from ctx.contentIndex.
+  prepareContentIndex(ctx, contentWithVirtual)
   const otherEmitters = cfg.plugins.emitters.filter(
     (e) => e.name !== "PageTypeDispatcher" && e.name !== "ComponentResources",
   )
@@ -84,6 +130,12 @@ export async function emitContent(ctx: BuildCtx, content: ProcessedContent[]) {
       runEmitter(emitter, ctx, contentWithVirtual, staticResources, log).catch((err) => {
         emitErrors++
         console.error(`Emitter "${emitter.name}" failed:`, err.message ?? err)
+        recordDiagnostic({
+          severity: "warning",
+          area: "emit",
+          plugin: originOf(emitter).displayName,
+          message: `Emitter "${emitter.name}" failed: ${err.message ?? err}. Output may be incomplete.`,
+        })
         return 0
       }),
     ),
@@ -97,4 +149,5 @@ export async function emitContent(ctx: BuildCtx, content: ProcessedContent[]) {
   }
 
   log.end(`Emitted ${emittedFiles} files to \`${argv.output}\` in ${perf.timeSince()}`)
+  reportUnresolvedLinks(ctx, contentWithVirtual)
 }
