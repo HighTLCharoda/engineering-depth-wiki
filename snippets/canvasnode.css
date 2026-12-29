@@ -1,0 +1,14 @@
+.canvas-node-content.markdown-embed > .markdown-embed-content > .markdown-preview-view
+{
+    padding-left: 6px;
+    padding-right: 6px;
+    padding-top: 0px;
+}
+.markdown-source-view.mod-inside-iframe > .cm-editor > .cm-scroller::before, .markdown-source-view.mod-inside-iframe > .cm-editor > .cm-scroller::after {
+    max-height: 2px;
+    min-height: 2px;
+}
+.canvas-node-content.markdown-embed > .markdown-embed-content > .markdown-preview-view::before, .canvas-node-content.markdown-embed > .markdown-embed-content > .markdown-preview-view::after {
+    max-height: 2px;
+    min-height: 2px;
+}

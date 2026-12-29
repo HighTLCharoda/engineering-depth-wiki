@@ -1,0 +1,17 @@
+img[alt="inline"],
+.image-embed[alt="inline"] > img {
+  display: inline-block;
+  vertical-align: middle;
+  height: 128px;
+  width: auto;
+  border-radius: 8px;
+}
+
+p:has(img[alt="inline"]),
+p:has(.image-embed[alt="inline"]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+}

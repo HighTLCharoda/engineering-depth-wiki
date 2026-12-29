@@ -1,0 +1,28 @@
+img {
+  filter: drop-shadow(0px 0px 8px var(--zl-phosphor-muted));
+}
+
+.markdown-source-view.mod-cm6 .cm-link .cm-underline, .markdown-source-view.mod-cm6 .cm-url .cm-underline {
+    text-decoration-line: unset !important;
+}
+
+.cm-hmd-internal-link {
+  text-decoration-line: none !important;
+}
+
+.cm-underline, .internal-link {
+  text-decoration-line: none !important;
+  &::before,
+  &::after {
+    opacity: .5;
+    font-size: 1em;
+  }
+
+  &::before {
+    content: "⸢";
+  }
+
+  &::after {
+    content: "⸥";
+  }
+}

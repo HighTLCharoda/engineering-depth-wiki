@@ -37,10 +37,6 @@ function hashContent(content: string | Buffer): string {
   return createHash("sha256").update(content).digest("hex").slice(0, 8)
 }
 
-function hashContent(content: string | Buffer): string {
-  return createHash("sha256").update(content).digest("hex").slice(0, 8)
-}
-
 type ComponentResources = {
   css: string[]
   beforeDOMLoaded: string[]

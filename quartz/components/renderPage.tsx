@@ -464,13 +464,6 @@ export function renderPage(
 ): string {
   const root = transformPageContent(cfg, slug, componentData, transforms)
 
-  // Run plugin-provided tree transforms (e.g. resolving inline bases codeblocks)
-  if (treeTransforms) {
-    for (const transform of treeTransforms) {
-      transform(root, slug, componentData)
-    }
-  }
-
   // set componentData.tree to the edited html that has transclusions rendered
   componentData.tree = root
 

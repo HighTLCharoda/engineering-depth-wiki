@@ -1,0 +1,25 @@
+/* Абсолютно прозрачная таблица по центру без линий */
+.markdown-preview-view table,
+.markdown-source-view table {
+    background-color: transparent !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    display: block;
+    width: fit-content;
+}
+
+.markdown-preview-view table td,
+.markdown-preview-view table th,
+.markdown-source-view table td,
+.markdown-source-view table th {
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 4px 10px;
+}
+
+/* Убираем фон у строк */
+.markdown-preview-view table tr,
+.markdown-source-view table tr {
+    background-color: transparent !important;
+}

@@ -117,12 +117,6 @@ function reportSlugCollisions(content: ProcessedContent[]): void {
   console.warn(styleText("yellow", formatCollisionWarning(collisions)))
 }
 
-function reportSlugCollisions(content: ProcessedContent[]): void {
-  const collisions = detectSlugCollisions(content)
-  if (collisions.length === 0) return
-  console.warn(styleText("yellow", formatCollisionWarning(collisions)))
-}
-
 type ContentMap = Map<
   FilePath,
   | {
@@ -493,7 +487,7 @@ async function rebuild(changes: ChangeEvent[], clientRefresh: () => void, buildD
       if (!ctx.allSlugs.includes(slug)) {
         await rm(joinSegments(argv.output, `${slug}.html`), { force: true })
       }
-    })
+    }
 
     const markdownContent = Array.from(contentMap.values())
       .filter((file) => file.type === "markdown")

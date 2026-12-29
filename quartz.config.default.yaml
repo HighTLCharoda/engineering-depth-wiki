@@ -98,7 +98,7 @@ plugins:
   - source: "@quartz-themes/core"
     enabled: false
     options:
-      theme: Tokyo Night
+      theme: Ink
       mode: both
   - source: "@quartz-community/explicit-publish"
     enabled: false

@@ -19,8 +19,6 @@ Links behave as in Obsidian in a few more ways:
 - A Markdown link whose path is not valid percent-encoding (`[x](%zz)`) is treated as an external link.
 - An image without alt text gets its path as alt text, as Obsidian names an embed: `![[pic.png]]` gets `pic.png`, and a Markdown image of a file the site doesn't have gets its decoded path (`![](missing%20pic.png)` → "missing pic.png").
 
-Wikilink matching is case-insensitive to mirror Obsidian: `[[My Note]]`, `[[my note]]`, and `[[MY NOTE]]` all resolve to the same file. The generated URL is lowercased (e.g. `my-note`).
-
 ## Syntax
 
 - `[[Path to file]]`: produces a link to `Path to file.md` (or `Path-to-file.md`) with the text `Path to file`

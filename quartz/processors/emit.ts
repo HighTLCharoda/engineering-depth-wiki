@@ -52,43 +52,6 @@ async function runEmitter(
   return count
 }
 
-async function runEmitter(
-  emitter: QuartzEmitterPluginInstance,
-  ctx: BuildCtx,
-  content: ProcessedContent[],
-  resources: StaticResources,
-  log: QuartzLogger,
-): Promise<number> {
-  let count = 0
-  try {
-    const emitted = await emitter.emit(ctx, content, resources)
-    if (Symbol.asyncIterator in emitted) {
-      // Async generator case
-      for await (const file of emitted) {
-        count++
-        if (ctx.argv.verbose) {
-          console.log(`[emit:${emitter.name}] ${file}`)
-        } else {
-          log.updateText(`${emitter.name} -> ${styleText("gray", file)}`)
-        }
-      }
-    } else {
-      // Array case
-      count += emitted.length
-      for (const file of emitted) {
-        if (ctx.argv.verbose) {
-          console.log(`[emit:${emitter.name}] ${file}`)
-        } else {
-          log.updateText(`${emitter.name} -> ${styleText("gray", file)}`)
-        }
-      }
-    }
-  } catch (err) {
-    trace(`Failed to emit from plugin \`${emitter.name}\``, err as Error)
-  }
-  return count
-}
-
 export async function emitContent(ctx: BuildCtx, content: ProcessedContent[]) {
   const { argv, cfg } = ctx
   const perf = new PerfTimer()
