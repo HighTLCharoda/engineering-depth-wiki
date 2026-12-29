@@ -1,8 +1,8 @@
 ---
 publish: true
 title: Gressa CLI
-created: 2026-02-23T18:18:36.052+03:00
-modified: 2026-04-05T01:11:02.862+03:00
+created: 2026-02-23T15:18:36.052Z
+modified: 2026-07-16T14:27:18.177Z
 ---
 
 <div style="
@@ -32,7 +32,8 @@ modified: 2026-04-05T01:11:02.862+03:00
       color: var(--text-accent); 
       text-shadow: 0 0 5px var(--text-accent);
       font-weight: bold;">
-      aeb-128b::zo::sig
+      ross-128::zo::sig
     </span>
   </div>
 </div>
+
